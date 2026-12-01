@@ -3,3 +3,21 @@ from datetime import datetime, timezone
 from .exceptions import ValidationError, InvalidStateTransitionError
 
 
+class GameSessionBase(ABC):
+    VALID_STATUSES = ("queued", "running", "paused", "finished")
+    ALLOWED_TRANSITIONS = {
+        "queued": ("running", "finished"),
+        "running": ("paused", "finished"),
+        "paused": ("running", "finished"),
+        "finished": (),
+    }
+
+    # Temel oturum alanlarini dogrulayarak nesneyi ilklendirir.
+    def __init__(
+        self,
+        session_id: str,
+        player_id: str,
+        game_id: str,
+        duration_minutes: int = 0,
+        status: str = "queued",
+    )
