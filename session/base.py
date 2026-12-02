@@ -20,4 +20,17 @@ class GameSessionBase(ABC):
         game_id: str,
         duration_minutes: int = 0,
         status: str = "queued",
-    )
+    )-> None:
+        self.session_id = session_id
+        self.player_id = player_id
+        self.game_id = game_id
+        self.duration_minutes = duration_minutes
+        self._status = "queued"
+        self.status = status
+        self._created_at = datetime.now(timezone.utc).isoformat()
+        self._updated_at = self._created_at
+
+    # Oturum kimligini dondurur.
+    @property
+    def session_id(self) -> str:
+        return self._session_id
