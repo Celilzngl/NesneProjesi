@@ -34,3 +34,8 @@ class GameSessionBase(ABC):
     @property
     def session_id(self) -> str:
         return self._session_id
+    # Oyun kimligini bos olmayacak sekilde dogrular ve atar.
+    @game_id.setter
+    def game_id(self, value: str) -> None:
+        cleaned = self.validate_non_empty_id(value, "game_id")
+        self._game_id = cleaned
